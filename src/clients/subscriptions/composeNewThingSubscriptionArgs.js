@@ -8,8 +8,8 @@ const composeNewThingSubscriptionArgs = (thingConfig: ThingConfig): Array<string
 
   const argsArray = [];
 
-  const tThingWhereInputType = createThingWhereInputType(thingConfig);
-  if (tThingWhereInputType) {
+  const ThingWhereInputType = createThingWhereInputType(thingConfig);
+  if (ThingWhereInputType) {
     argsArray.push({ argName: 'where', argType: `${name}WhereInput` });
   }
 
