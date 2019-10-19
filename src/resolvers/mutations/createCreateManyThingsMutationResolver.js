@@ -23,6 +23,9 @@ const createCreateManyThingsMutationResolver = (
 
   const resolver = async (_: Object, args: Args, context: Context): Object => {
     const { data } = args;
+
+    // code beneath is identical to code from createImportThingsMutationResolver
+
     const { mongooseConn } = context;
 
     let overallCore = null;
