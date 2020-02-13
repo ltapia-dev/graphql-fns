@@ -39,7 +39,7 @@ describe('createUploadFileToThingMutationType', () => {
       ],
     };
     const expectedResult =
-      '  uploadFileToExample(whereOne: ExampleWhereOneInput!, file: Upload!, options: UploadFileToExampleOptionsInput!): Example!';
+      '  uploadFileToExample(whereOne: ExampleWhereOneInput!, file: Upload!, options: FileOfExampleOptionsInput!): Example!';
 
     const result = createUploadFileToThingMutationType(thingConfig);
     expect(result).toEqual(expectedResult);

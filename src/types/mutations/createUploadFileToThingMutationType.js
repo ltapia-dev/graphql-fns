@@ -2,15 +2,15 @@
 
 import type { ThingConfig } from '../../flowTypes';
 
-import createUploadFileToThingOptionsInputType from '../inputs/createUploadFileToThingOptionsInputType';
+import createFileOfThingOptionsInputType from '../inputs/createFileOfThingOptionsInputType';
 
 const createUploadFileToThingMutationType = (thingConfig: ThingConfig): string => {
   const { name } = thingConfig;
 
-  const uploadFileToThingOptionsInput = createUploadFileToThingOptionsInputType(thingConfig);
+  const fileOfThingOptionsInput = createFileOfThingOptionsInputType(thingConfig);
 
-  if (uploadFileToThingOptionsInput) {
-    return `  uploadFileTo${name}(whereOne: ${name}WhereOneInput!, file: Upload!, options: UploadFileTo${name}OptionsInput!): ${name}!`;
+  if (fileOfThingOptionsInput) {
+    return `  uploadFileTo${name}(whereOne: ${name}WhereOneInput!, file: Upload!, options: FileOf${name}OptionsInput!): ${name}!`;
   }
 
   return '';
