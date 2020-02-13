@@ -59,7 +59,7 @@ const createUpdateThingMutationResolver = (
     const whereOne2 = id ? { _id } : whereOne;
 
     const projection = checkInventory(['Subscription', 'updatedThing', name], inventory)
-      ? {}
+      ? {} // if subsciption ON - return empty projection - to get all fields of thing
       : duplexFieldsProjection;
 
     const previousThing = await Thing.findOne(whereOne2, projection, { lean: true });
