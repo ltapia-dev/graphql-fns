@@ -44,7 +44,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -85,8 +85,8 @@ input ExampleCreateChildrenInput {
       ],
     });
     const expectedResult = `input PersonCreateInput {
-  friends: PersonCreateChildrenInput!
-  enemies: PersonCreateChildrenInput
+  friends: PersonCreateOrConcatenateChildrenInput!
+  enemies: PersonCreateOrConcatenateChildrenInput
   location: PlaceCreateChildInput!
   favoritePlace: PlaceCreateChildInput
 }
@@ -94,7 +94,7 @@ input PersonCreateChildInput {
   connect: ID
   create: PersonCreateInput
 }
-input PersonCreateChildrenInput {
+input PersonCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [PersonCreateInput!]
 }`;
@@ -189,7 +189,7 @@ input PersonCreateChildInput {
   connect: ID
   create: PersonCreateInput
 }
-input PersonCreateChildrenInput {
+input PersonCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [PersonCreateInput!]
 }`;
@@ -259,8 +259,8 @@ input PersonCreateChildrenInput {
     const expectedResult = `input PersonCreateInput {
   firstName: String!
   lastName: String!
-  friends: PersonCreateChildrenInput!
-  enemies: PersonCreateChildrenInput
+  friends: PersonCreateOrConcatenateChildrenInput!
+  enemies: PersonCreateOrConcatenateChildrenInput
   location: PlaceCreateChildInput!
   favoritePlace: PlaceCreateChildInput
 }
@@ -268,7 +268,7 @@ input PersonCreateChildInput {
   connect: ID
   create: PersonCreateInput
 }
-input PersonCreateChildrenInput {
+input PersonCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [PersonCreateInput!]
 }`;
@@ -337,7 +337,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -382,7 +382,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -429,7 +429,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -476,7 +476,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -523,7 +523,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
@@ -612,7 +612,7 @@ input ExampleCreateChildInput {
   connect: ID
   create: ExampleCreateInput
 }
-input ExampleCreateChildrenInput {
+input ExampleCreateOrConcatenateChildrenInput {
   connect: [ID!]
   create: [ExampleCreateInput!]
 }`;
