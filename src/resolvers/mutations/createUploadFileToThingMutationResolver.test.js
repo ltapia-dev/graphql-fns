@@ -7,36 +7,45 @@ import createUploadFileToThingMutationResolver from './createUploadFileToThingMu
 describe('createUploadFileToThingMutationResolver', () => {
   const generalConfig: GeneralConfig = { thingConfigs: [] };
   test('should create mutation add thing type', () => {
-    const thingConfig: ThingConfig = {
-      name: 'Example',
-      fileFields: [
+    const imageConfig: ThingConfig = {
+      name: 'Image',
+      embedded: true,
+      textFields: [
         {
-          name: 'fileField',
-          generalName: 'generalFile',
-          fileType: 'fileType',
+          name: 'fileId',
         },
         {
-          name: 'fileFieldTablet',
-          generalName: 'generalFile',
-          fileType: 'fileType',
-        },
-        {
-          name: 'fileFieldMobile',
-          generalName: 'generalFile',
-          fileType: 'fileType',
+          name: 'address',
         },
       ],
     };
+    const exampleConfig: ThingConfig = {};
+    Object.assign(exampleConfig, {
+      name: 'Example',
+      fileFields: [
+        {
+          name: 'logo',
+          config: imageConfig,
+        },
+        {
+          name: 'pictures',
+          config: imageConfig,
+          array: true,
+        },
+      ],
+    });
 
     const serversideConfig = {
       saveFiles: async () => ({
-        fileField: '/test',
-        fileFieldMobile: '/test_mobile',
-        fileFieldTablet: '/test_tablet',
+        logo: {
+          fileId: '777',
+          address: '/image/logo',
+        },
       }),
     };
+
     const result = createUploadFileToThingMutationResolver(
-      thingConfig,
+      exampleConfig,
       generalConfig,
       serversideConfig,
     );
