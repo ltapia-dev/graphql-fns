@@ -18,7 +18,7 @@ describe('composeDerivativeThingQuery', () => {
       ],
     };
     const ForCatalog: DerivativeAttributes = {
-      allowedRootNames: ['Example'],
+      allow: { thing: ['Example'], things: ['Example'] },
       suffix: 'ForCatalog',
       config: (config) => ({
         ...config,
@@ -36,7 +36,8 @@ describe('composeDerivativeThingQuery', () => {
     const result = composeDerivativeThingQuery(ForCatalog);
 
     const expectedResult = {
-      name: ({ name }) => (ForCatalog.allowedRootNames.includes(name) ? `${name}ForCatalog` : ''),
+      name: ({ name }) =>
+        ForCatalog.allow.thing && ForCatalog.allow.thing.includes(name) ? `${name}ForCatalog` : '',
       argNames: () => ['whereOne'],
       argTypes: ({ name }) => [`${name}WhereOneInput`],
       type: ({ name }) => `${name}ForCatalog!`,
