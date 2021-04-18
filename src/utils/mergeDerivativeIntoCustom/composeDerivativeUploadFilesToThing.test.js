@@ -8,6 +8,19 @@ import composeActionSignature from '../../types/composeActionSignature';
 
 describe('composeDerivativeUploadFilesToThing', () => {
   test('should return correct derivative config', () => {
+    const imageConfig: ThingConfig = {
+      name: 'Image',
+      file: true,
+      textFields: [
+        {
+          name: 'fileId',
+        },
+        {
+          name: 'address',
+        },
+      ],
+    };
+
     const thingConfig: ThingConfig = {
       name: 'Example',
       textFields: [
@@ -15,6 +28,12 @@ describe('composeDerivativeUploadFilesToThing', () => {
           name: 'textField',
           array: true,
           index: true,
+        },
+      ],
+      fileFields: [
+        {
+          name: 'logo',
+          config: imageConfig,
         },
       ],
     };
@@ -44,7 +63,7 @@ describe('composeDerivativeUploadFilesToThing', () => {
       argNames: () => ['whereOne', 'data', 'files', 'options'],
       argTypes: ({ name }) => [
         `${name}WhereOneInput!`,
-        `UploadFilesTo${name}Input!`,
+        `UploadFilesTo${name}Input`,
         '[Upload!]!',
         `FilesOf${name}OptionsInput!`,
       ],

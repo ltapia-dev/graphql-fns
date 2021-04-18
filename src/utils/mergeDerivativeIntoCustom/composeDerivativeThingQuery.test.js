@@ -41,7 +41,7 @@ describe('composeDerivativeThingQuery', () => {
           ? `${name}ForCatalog`
           : '',
       argNames: () => ['whereOne'],
-      argTypes: ({ name }) => [`${name}WhereOneInput`],
+      argTypes: ({ name }) => [`${name}WhereOneInput!`],
       type: ({ name }) => `${name}ForCatalog`,
       config: (thingConfig2, generalConfig2) =>
         composeDerivativeConfigByName('ForCatalog', thingConfig2, generalConfig2),
