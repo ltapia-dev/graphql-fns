@@ -419,6 +419,13 @@ describe('createThingReorderUploadedInputType', () => {
           required: true,
         },
         {
+          name: 'logos',
+          config: imageConfig,
+          required: true,
+          array: true,
+          freeze: true,
+        },
+        {
           name: 'hero',
           config: imageConfig,
         },
@@ -444,6 +451,60 @@ describe('createThingReorderUploadedInputType', () => {
 }`,
       {},
     ];
+
+    const result = createThingReorderUploadedInputType(thingConfig);
+    expect(result).toEqual(expectedResult);
+  });
+
+  test('should create empty input type with file fields', () => {
+    const imageConfig: ThingConfig = {
+      name: 'Image',
+      file: true,
+      textFields: [
+        {
+          name: 'fileId',
+        },
+        {
+          name: 'address',
+        },
+      ],
+    };
+
+    const thingConfig: ThingConfig = {};
+    Object.assign(thingConfig, {
+      name: 'Example',
+      textFields: [
+        {
+          name: 'textField',
+        },
+      ],
+      fileFields: [
+        {
+          name: 'logo',
+          config: imageConfig,
+          required: true,
+        },
+        {
+          name: 'hero',
+          config: imageConfig,
+        },
+        {
+          name: 'pictures',
+          config: imageConfig,
+          array: true,
+          required: true,
+          freeze: true,
+        },
+        {
+          name: 'photos',
+          config: imageConfig,
+          array: true,
+          freeze: true,
+        },
+      ],
+    });
+
+    const expectedResult = ['ExampleReorderUploadedInput', '', {}];
 
     const result = createThingReorderUploadedInputType(thingConfig);
     expect(result).toEqual(expectedResult);
