@@ -69,12 +69,9 @@ const createDeleteThingMutationResolver = (
     const thing = await Thing.findOne(conditions, null, { lean: true });
     if (!thing) return null;
 
-    const { _id } = thing;
-
-    await Thing.findOneAndDelete({ _id });
-
     const promises = [];
-    const bulkItemsMap = processDeleteData(thing, thingConfig);
+    const toDelete = true;
+    const bulkItemsMap = processDeleteData(thing, null, thingConfig, toDelete);
     bulkItemsMap.forEach((bulkItems, config) => {
       const { name: name2 } = config;
       const thingSchema2 = createThingSchema(config, enums);
