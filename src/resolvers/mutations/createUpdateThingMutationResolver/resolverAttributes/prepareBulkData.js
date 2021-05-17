@@ -3,7 +3,7 @@ import type { PrepareBulkData } from '../../../flowTypes';
 
 import processCreateInputData from '../../processCreateInputData';
 import processDeleteData from '../../processDeleteData';
-import processDeleteDataPrepareArgs from '../processDeleteDataPrepareArgs';
+import processDeleteDataPrepareArgs from '../../processDeleteDataPrepareArgs';
 
 const prepareBulkData: PrepareBulkData = async (
   resolverCreatorArg,
@@ -43,7 +43,7 @@ const prepareBulkData: PrepareBulkData = async (
     { ...data, id: previousThing._id }, // eslint-disable-line no-underscore-dangle
     { ...prevPreparedData, core: coreForDeletions },
     thingConfig,
-    'update', // for update
+    'update',
   );
 
   return preparedData;
