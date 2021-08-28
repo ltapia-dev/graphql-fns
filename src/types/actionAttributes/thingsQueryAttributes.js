@@ -43,7 +43,7 @@ const actionAllowed = (thingConfig: ThingConfig): boolean =>
 const actionReturnString = (suffix: string): ((thingConfig: ThingConfig) => string) => ({ name }) =>
   `[${name}${suffix}!]!`;
 
-const thingCountQueryAttributes = {
+const thingsQueryAttributes = {
   actionGeneralName,
   actionType,
   actionName,
@@ -55,4 +55,4 @@ const thingCountQueryAttributes = {
   actionAllowed,
 };
 
-export default thingCountQueryAttributes;
+export default thingsQueryAttributes;
