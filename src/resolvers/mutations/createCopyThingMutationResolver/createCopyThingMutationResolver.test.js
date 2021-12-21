@@ -5,37 +5,114 @@ import type { GeneralConfig, ThingConfig } from '../../../flowTypes';
 import createCopyThingMutationResolver from './index';
 
 describe('createCopyThingMutationResolver', () => {
-  const generalConfig: GeneralConfig = { thingConfigs: {} };
   test('should create mutation add thing type', () => {
-    const thingConfig: ThingConfig = {
-      name: 'Example',
+    const menuCloneConfig: ThingConfig = {};
+    const menuSectionConfig: ThingConfig = {};
+    const menuCloneSectionConfig: ThingConfig = {};
+    const menuConfig: ThingConfig = {
+      name: 'Menu',
+
       textFields: [
         {
-          name: 'textField1',
-        },
-        {
-          name: 'textField2',
-          default: 'default text',
-        },
-        {
-          name: 'textField3',
+          name: 'name',
           required: true,
         },
+      ],
+
+      duplexFields: [
         {
-          name: 'textField4',
-          array: true,
+          name: 'clone',
+          oppositeName: 'original',
+          config: menuCloneConfig,
+          parent: true,
         },
+
         {
-          name: 'textField5',
-          default: ['default text'],
-          required: true,
+          name: 'sections',
+          oppositeName: 'menu',
           array: true,
+          config: menuSectionConfig,
+          parent: true,
         },
       ],
     };
 
+    Object.assign(menuCloneConfig, {
+      name: 'MenuClone',
+
+      textFields: [
+        {
+          name: 'name',
+          required: true,
+        },
+      ],
+
+      duplexFields: [
+        {
+          name: 'original',
+          oppositeName: 'clone',
+          config: menuConfig,
+        },
+
+        {
+          name: 'sections',
+          oppositeName: 'menu',
+          array: true,
+          config: menuCloneSectionConfig,
+          parent: true,
+        },
+      ],
+    });
+
+    Object.assign(menuSectionConfig, {
+      name: 'MenuSection',
+
+      textFields: [
+        {
+          name: 'name',
+          required: true,
+        },
+      ],
+
+      duplexFields: [
+        {
+          name: 'menu',
+          oppositeName: 'sections',
+          config: menuConfig,
+        },
+      ],
+    });
+
+    Object.assign(menuCloneSectionConfig, {
+      name: 'MenuCloneSection',
+
+      textFields: [
+        {
+          name: 'name',
+          required: true,
+        },
+      ],
+
+      duplexFields: [
+        {
+          name: 'menu',
+          oppositeName: 'sections',
+          config: menuCloneConfig,
+        },
+      ],
+    });
+
+    const thingConfigs = {
+      Menu: menuConfig,
+      MenuClone: menuCloneConfig,
+      MenuSection: menuSectionConfig,
+      MenuCloneSection: menuCloneSectionConfig,
+    };
+
+    const generalConfig: GeneralConfig = { thingConfigs };
+
     const serversideConfig = {};
-    const result = createCopyThingMutationResolver(thingConfig, generalConfig, serversideConfig);
+    const result = createCopyThingMutationResolver(menuConfig, generalConfig, serversideConfig);
 
     expect(typeof result).toBe('function');
   });
