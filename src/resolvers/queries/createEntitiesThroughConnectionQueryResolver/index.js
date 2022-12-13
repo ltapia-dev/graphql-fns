@@ -8,12 +8,12 @@ import executeAuthorisation from '../../utils/executeAuthorisation';
 import createEntityCountQueryResolver from '../createEntityCountQueryResolver';
 import createEntitiesQueryResolver from '../createEntitiesQueryResolver';
 import createEntityQueryResolver from '../createEntityQueryResolver';
-import getFirst from './getFirst';
-import getShift from './getShift';
-import getVeryFirst from './getFirst/getVeryFirst';
-import getLast from './getLast';
-import getVeryLast from './getLast/getVeryLast';
-import fromCursor from './fromCursor';
+import getFirst from '../utils/getFirst';
+import getShift from '../utils/getShift';
+import getVeryFirst from '../utils/getFirst/getVeryFirst';
+import getLast from '../utils/getLast';
+import getVeryLast from '../utils/getLast/getVeryLast';
+import fromCursor from '../utils/fromCursor';
 
 type Args = {
   where?: Object,
@@ -60,7 +60,7 @@ const createEntitiesThroughConnectionQueryResolver = (
     serversideConfig,
     true, // inAnyCase,
   );
-  if (!entityQueryResolver) return null;
+  if (!entityCountQueryResolver) return null;
 
   const resolverCreatorArg: ResolverCreatorArg = {
     entityConfig,
