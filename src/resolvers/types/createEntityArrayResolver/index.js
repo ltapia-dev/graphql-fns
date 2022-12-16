@@ -1,16 +1,26 @@
 // @flow
 
-import type { GeneralConfig, ServersideConfig, EntityConfig } from '../../../flowTypes';
+import mongoose from 'mongoose';
+
+import type { EntityConfig, GeneralConfig, NearInput, ServersideConfig } from '../../../flowTypes';
 import type { Context } from '../../flowTypes';
 
 import childEntitiesQueryAttributes from '../../../types/actionAttributes/childEntitiesQueryAttributes';
 import createChildEntitiesQueryResolver from '../../queries/createChildEntitiesQueryResolver';
 import executeAuthorisation from '../../utils/executeAuthorisation';
 import createCustomResolver from '../../createCustomResolver';
+import fromGlobalId from '../../utils/fromGlobalId';
 import parseEntityName from '../../utils/parseEntityName';
 import resolverDecorator from '../../utils/resolverDecorator';
 
-type Args = { where: Object, sort: Object };
+type Args = {
+  near?: NearInput,
+  search?: string,
+  sort?: Object,
+  where?: Object,
+  // "objectIds_from_parent" arg used only to call from createEntityArrayResolver
+  objectIds_from_parent?: Array<Object>,
+};
 
 const createEntityArrayResolver = (
   entityConfig: EntityConfig,
@@ -72,28 +82,28 @@ const createEntityArrayResolver = (
 
     const id_in = parent[fieldName]; // eslint-disable-line camelcase
 
-    if (!id_in || !id_in.length) return []; // eslint-disable-line camelcase
+    if (!id_in?.length) return []; // eslint-disable-line camelcase
 
-    const { where, sort } = args || {};
+    const objectIds_from_parent = id_in // eslint-disable-line no-underscore-dangle, camelcase
+      .map((id) => fromGlobalId(id)._id) // eslint-disable-line no-underscore-dangle
+      .map((id) => mongoose.mongo.ObjectId(id));
+
+    const { near, search, sort, where } = args || {};
 
     const where2 = where ? { AND: [where, { id_in }] } : { id_in }; // eslint-disable-line camelcase
 
     const entities = await childEntitiesQueryResolver(
       parent,
-      { ...args, where: where2 },
+      // objectIds_from_parent use only for call from this createEntityArrayResolver
+      sort?.length || near || search
+        ? { ...args, where: where2 }
+        : { ...args, where: where2, objectIds_from_parent },
       context,
       info,
       filter,
     );
 
-    if (sort) return entities;
-
-    const entitiesObject = entities.reduce((prev, entity) => {
-      prev[entity.id] = entity; // eslint-disable-line no-param-reassign
-      return prev;
-    }, {});
-
-    return id_in.map((id) => entitiesObject[id]).filter(Boolean);
+    return entities;
   };
 
   return resolver;

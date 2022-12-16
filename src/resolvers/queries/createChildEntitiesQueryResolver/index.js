@@ -3,6 +3,7 @@
 import type { GeneralConfig, NearInput, ServersideConfig, EntityConfig } from '../../../flowTypes';
 import type { Context } from '../../flowTypes';
 
+import checkInventory from '../../../utils/inventory/checkInventory';
 import createEntitiesQueryResolver from '../createEntitiesQueryResolver';
 
 type Args = {
@@ -17,7 +18,14 @@ const createchildEntitiesQueryResolver = (
   entityConfig: EntityConfig,
   generalConfig: GeneralConfig,
   serversideConfig: ServersideConfig,
+  inAnyCase?: boolean,
 ): Function => {
+  const { inventory } = generalConfig;
+  const { name } = entityConfig;
+
+  const inventoryChain = ['Query', 'childEntities', name];
+  if (!inAnyCase && !checkInventory(inventoryChain, inventory)) return null;
+
   const entitiesQueryResolver = createEntitiesQueryResolver(
     entityConfig,
     generalConfig,

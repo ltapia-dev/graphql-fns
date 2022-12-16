@@ -83,7 +83,7 @@ const actionAllowed = (entityConfig: EntityConfig): boolean => entityConfig.type
 const actionReturnString =
   (suffix: string): ((entityConfig: EntityConfig) => string) =>
   ({ name }) =>
-    `${name}Connection${suffix}`;
+    `${name}${suffix}Connection`;
 
 const entitiesThroughConnectionQueryAttributes = {
   actionGeneralName,
