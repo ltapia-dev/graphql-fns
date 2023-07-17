@@ -48,13 +48,31 @@ describe('createEntityArrayResolver', () => {
       relationalFields: [
         {
           name: 'friend',
+          oppositeName: 'fellows',
           config: placeConfig,
           type: 'relationalFields',
         },
         {
-          name: 'friends',
+          name: 'fellows',
+          oppositeName: 'friend',
           config: placeConfig,
           array: true,
+          parent: true,
+          type: 'relationalFields',
+        },
+        {
+          name: 'friends',
+          oppositeName: 'butties',
+          config: placeConfig,
+          array: true,
+          type: 'relationalFields',
+        },
+        {
+          name: 'butties',
+          oppositeName: 'friends',
+          config: placeConfig,
+          array: true,
+          parent: true,
           type: 'relationalFields',
         },
       ],
