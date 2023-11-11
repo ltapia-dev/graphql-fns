@@ -99,9 +99,9 @@ const createEntityConnectionResolver = (
       .map((id) => fromGlobalId(id)._id) // eslint-disable-line no-underscore-dangle
       .map((id) => new mongoose.mongo.ObjectId(id));
 
-    const { near, search, sort, where } = args || {};
+    const { near, search, sort, where = {} } = args;
 
-    const where2 = where ? { AND: [where, { id_in }] } : { id_in }; // eslint-disable-line camelcase
+    const where2 = Object.keys(where).length > 0 ? { AND: [where, { id_in }] } : { id_in }; // eslint-disable-line camelcase
 
     const entitiesConniection = await childEntitiesThroughConnectionQueryResolver(
       parent,

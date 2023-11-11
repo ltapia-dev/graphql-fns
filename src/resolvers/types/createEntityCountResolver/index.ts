@@ -77,18 +77,18 @@ const createEntityCountResolver = (
     // eslint-disable-next-line camelcase
     if (!id_in || !id_in.length) return 0;
 
-    const { where } = args || {};
+    const { where = {} } = args;
 
-    const where2 = where ? { AND: [where, { id_in }] } : { id_in }; // eslint-disable-line camelcase
+    const where2 = Object.keys(where).length > 0 ? { AND: [where, { id_in }] } : { id_in }; // eslint-disable-line camelcase
 
-    const entitiesConniection = await childEntityCountQueryResolver(
+    const entityCount = await childEntityCountQueryResolver(
       parent,
       { ...args, where: where2, token: parent._token },
       context,
       info,
     );
 
-    return entitiesConniection;
+    return entityCount;
   };
 
   return resolver;
