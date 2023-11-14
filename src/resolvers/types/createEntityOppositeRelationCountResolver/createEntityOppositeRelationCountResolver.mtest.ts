@@ -112,7 +112,7 @@ describe('createEntityOppositeRelationCountResolver', () => {
     );
     const parent = { id: toGlobalId(id, 'Place') };
 
-    const count = await PlaceCount(parent, null, { mongooseConn, pubsub }, info, {
+    const count = await PlaceCount(parent, {}, { mongooseConn, pubsub }, info, {
       inputOutputEntity: [[]],
     });
 

@@ -35,25 +35,13 @@ const actionInvolvedEntityNames = (
   [key: string]: string;
 } => ({ inputOutputEntity: `${name}${descendantKey}` });
 
-const actionReturnConfig = (
-  // eslint-disable-line no-unused-vars
-  entityConfig: EntityConfig,
-  // eslint-disable-line no-unused-vars
-  generalConfig: GeneralConfig,
-  // eslint-disable-line no-unused-vars
-  descendantKey?: string,
-): null | EntityConfig => null;
+const actionReturnConfig = (): null | EntityConfig => null;
 
 const actionAllowed = (entityConfig: EntityConfig): boolean =>
   entityConfig.type === 'tangible' &&
   Boolean(createEntityDistinctValuesOptionsInputType(entityConfig)[1]);
 
-const actionReturnString = (
-  // eslint-disable-next-line no-unused-vars
-  entityConfig: EntityConfig,
-  // eslint-disable-next-line no-unused-vars
-  descendantKey: string,
-): string => '[String!]!';
+const actionReturnString = (): string => '[String!]!';
 
 const entityDistinctValuesQueryAttributes = {
   actionGeneralName,

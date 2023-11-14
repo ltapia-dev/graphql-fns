@@ -98,9 +98,9 @@ const createEntityOppositeRelationCountResolver = (
 
     const whereById = { [oppositeFields[fieldName.slice(0, -'Count'.length)]]: id };
 
-    const { where } = args || {};
+    const { where = {} } = args;
 
-    const where2 = where !== undefined ? { AND: [where, whereById] } : whereById; // eslint-disable-line camelcase
+    const where2 = Object.keys(where).length > 0 ? { AND: [where, whereById] } : whereById; // eslint-disable-line camelcase
 
     const entities = await childEntityCountQueryResolver(
       parent,
